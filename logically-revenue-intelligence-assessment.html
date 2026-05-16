@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Revenue Intelligence Maturity Assessment — a 15-question diagnostic for managed IT and security leaders, prepared for Logically by atScale Advisors.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Revenue Intelligence Maturity Assessment — Logically">
+<meta property="og:description" content="A 15-question diagnostic for revenue leaders scaling beyond $75M. Built by atScale Advisors.">
+<meta property="og:type" content="website">
+<title>Revenue Intelligence Maturity Assessment — Logically | atScale Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8933f;
+    --gold-light: #d4b56a;
+    --gold-dark: #8c6f2f;
+    --gold-soft: rgba(184, 147, 63, 0.12);
+    --slate: #2a2a35;
+    --slate-mid: #4a4a55;
+    --slate-light: #6b6b78;
+    --parchment: #f4f1ec;
+    --parchment-deep: #e8e3d8;
+    --parchment-light: #faf8f4;
+    --white: #ffffff;
+    --line: rgba(42, 42, 53, 0.12);
+    --line-strong: rgba(42, 42, 53, 0.24);
+    --success: #5a7a4a;
+    --warn: #a44a3f;
+    --shadow-sm: 0 1px 2px rgba(42, 42, 53, 0.06);
+    --shadow-md: 0 4px 16px rgba(42, 42, 53, 0.08);
+    --shadow-lg: 0 12px 40px rgba(42, 42, 53, 0.10);
+    --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--slate);
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at top, rgba(184, 147, 63, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, rgba(42, 42, 53, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  /* ===== Typography ===== */
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--slate);
+    line-height: 1.15;
+  }
+
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+  h3 { font-size: 1.4rem; }
+  h4 { font-size: 1.15rem; font-weight: 600; }
+
+  p { color: var(--slate-mid); }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 16px;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--slate-mid);
+    font-weight: 400;
+  }
+
+  .small { font-size: 0.85rem; color: var(--slate-light); }
+
+  /* ===== Header brand strip ===== */
+  .brand-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 56px;
+  }
+  .brand-mark {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--slate);
+    letter-spacing: 0.01em;
+  }
+  .brand-mark span { color: var(--gold-dark); font-style: italic; }
+  .brand-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+
+  /* ===== Screens ===== */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Intro ===== */
+  .intro-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(32px, 5vw, 56px);
+    box-shadow: var(--shadow-md);
+    margin-top: 24px;
+  }
+
+  .intro-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    padding: 28px 0;
+    margin: 36px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .intro-meta dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-bottom: 6px;
+  }
+  .intro-meta dd {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  .prepared-for {
+    display: inline-block;
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Progress ===== */
+  .progress-shell {
+    margin-bottom: 40px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+  .progress-count {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold-dark);
+  }
+  .progress-track {
+    height: 3px;
+    background: var(--parchment-deep);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== Section header ===== */
+  .section-header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-number {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+  .section-header p {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  /* ===== Questions ===== */
+  .question {
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .question:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .question-stem {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.35;
+    color: var(--slate);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .question-stem .q-num {
+    color: var(--gold-dark);
+    font-style: italic;
+    margin-right: 8px;
+  }
+
+  .options { list-style: none; }
+
+  .option {
+    display: block;
+    position: relative;
+    padding: 14px 18px 14px 48px;
+    margin-bottom: 8px;
+    background: var(--parchment-light);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--slate-mid);
+  }
+  .option:hover {
+    border-color: var(--gold-light);
+    background: var(--white);
+    color: var(--slate);
+  }
+  .option input {
+    position: absolute;
+    left: 18px;
+    top: 17px;
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .option input:checked {
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: inset 0 0 0 3px var(--white);
+  }
+  .option:has(input:checked) {
+    border-color: var(--gold);
+    background: var(--white);
+    color: var(--slate);
+    box-shadow: var(--shadow-sm);
+  }
+  .option input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ===== Buttons ===== */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    background: transparent;
+  }
+  .btn-primary {
+    background: var(--slate);
+    color: var(--parchment-light);
+  }
+  .btn-primary:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-primary:disabled {
+    background: var(--line-strong);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-secondary {
+    color: var(--slate-mid);
+    border: 1px solid var(--line-strong);
+  }
+  .btn-secondary:hover { color: var(--slate); border-color: var(--slate); }
+  .btn-ghost {
+    color: var(--gold-dark);
+    padding: 14px 0;
+  }
+  .btn-ghost:hover { color: var(--slate); }
+  .btn-large {
+    padding: 18px 36px;
+    font-size: 1rem;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .validation-msg {
+    color: var(--warn);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .validation-msg.visible { opacity: 1; }
+
+  /* ===== Results ===== */
+  .results-hero {
+    text-align: center;
+    padding: 56px 24px 40px;
+    background: linear-gradient(180deg, var(--white) 0%, var(--parchment-light) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+  }
+  .results-stage-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .results-stage-name {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    color: var(--slate);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .results-summary {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--slate-mid);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* Maturity curve visual */
+  .maturity-curve {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin: 40px auto 0;
+    max-width: 600px;
+  }
+  .curve-stage {
+    text-align: center;
+    padding: 12px 4px 0;
+    position: relative;
+  }
+  .curve-bar {
+    height: 6px;
+    background: var(--parchment-deep);
+    border-radius: 100px;
+    margin-bottom: 8px;
+    transition: background 0.4s ease;
+  }
+  .curve-stage.reached .curve-bar {
+    background: var(--gold);
+  }
+  .curve-stage.current .curve-bar {
+    background: var(--slate);
+    height: 8px;
+    margin-top: -1px;
+  }
+  .curve-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    line-height: 1.3;
+  }
+  .curve-stage.current .curve-label {
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  /* Dimension scores */
+  .results-section {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 44px);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .results-section h2 {
+    margin-bottom: 8px;
+  }
+  .results-section-intro {
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+  }
+
+  .dimension-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dimension-row:last-child { border-bottom: none; }
+  .dimension-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--slate);
+  }
+  .dimension-score {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .dimension-score em {
+    font-style: normal;
+    color: var(--slate-light);
+    font-size: 0.85rem;
+    margin-left: 4px;
+  }
+  .dimension-bar {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: var(--parchment-deep);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-top: -4px;
+  }
+  .dimension-bar-fill {
+    height: 100%;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .score-band-weak { background: linear-gradient(90deg, #a44a3f, #c4665a); }
+  .score-band-mid { background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); }
+  .score-band-strong { background: linear-gradient(90deg, #4a6a3a, var(--success)); }
+
+  /* Findings */
+  .finding {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .finding:last-child { border-bottom: none; padding-bottom: 0; }
+  .finding:first-child { padding-top: 0; }
+  .finding-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+  .finding h4 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .finding p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .finding p + p { margin-top: 8px; }
+  .finding strong { color: var(--slate); font-weight: 600; }
+
+  /* CTA block */
+  .cta-block {
+    background: var(--slate);
+    color: var(--parchment-light);
+    border-radius: var(--radius-lg);
+    padding: clamp(36px, 5vw, 56px);
+    margin: 32px 0 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-block .eyebrow { color: var(--gold-light); }
+  .cta-block h2 {
+    color: var(--parchment-light);
+    margin-bottom: 16px;
+    max-width: 540px;
+  }
+  .cta-block p {
+    color: rgba(244, 241, 236, 0.75);
+    max-width: 560px;
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+  .cta-block .btn-primary {
+    background: var(--gold);
+    color: var(--slate);
+  }
+  .cta-block .btn-primary:hover {
+    background: var(--gold-light);
+  }
+  .cta-list {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(244, 241, 236, 0.15);
+    border-bottom: 1px solid rgba(244, 241, 236, 0.15);
+  }
+  .cta-list li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    color: rgba(244, 241, 236, 0.85);
+    font-size: 0.95rem;
+  }
+  .cta-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold-light);
+  }
+
+  /* Credential strip */
+  .credential-strip {
+    background: var(--parchment-light);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 32px clamp(24px, 4vw, 40px);
+    margin-bottom: 24px;
+  }
+  .credential-strip .eyebrow { margin-bottom: 12px; }
+  .credential-strip h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .credential-strip .role {
+    color: var(--gold-dark);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .credential-strip p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .credential-strip a {
+    color: var(--gold-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.2s ease;
+  }
+  .credential-strip a:hover { border-color: var(--gold-dark); }
+
+  /* Actions bar */
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 24px 0 8px;
+  }
+  .results-actions .btn {
+    flex: 0 1 auto;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 0 0;
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    color: var(--slate-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  footer a { color: var(--gold-dark); text-decoration: none; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 640px) {
+    .container { padding: 24px 16px 64px; }
+    .brand-strip { margin-bottom: 32px; }
+    .intro-card { padding: 28px 20px; }
+    .nav-row { flex-direction: column-reverse; }
+    .nav-row .btn { width: 100%; justify-content: center; }
+    .nav-row .btn-ghost { width: auto; }
+    .question-stem { font-size: 1.15rem; }
+    .option { padding-left: 44px; font-size: 0.92rem; }
+    .results-hero { padding: 36px 20px 28px; }
+    .maturity-curve { gap: 2px; }
+    .curve-label { font-size: 0.55rem; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    body { background: white; }
+    .container { max-width: 100%; padding: 0; }
+    .brand-strip, .nav-row, .results-actions, .cta-block .btn { display: none !important; }
+    #intro-screen, .screen:not(#results-screen) { display: none !important; }
+    #results-screen { display: block !important; }
+    .results-section, .credential-strip, .cta-block {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+    .cta-block { background: white; color: var(--slate); }
+    .cta-block h2, .cta-block p, .cta-list li { color: var(--slate); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-strip">
+    <div class="brand-mark">atScale <span>Advisors</span></div>
+    <div class="brand-meta">Revenue Architecture &middot; Confidential</div>
+  </header>
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="intro-screen" class="screen active">
+    <div class="intro-card">
+      <div class="prepared-for">Prepared for Logically</div>
+      <p class="eyebrow">Revenue Intelligence Maturity Assessment</p>
+      <h1>Where does your revenue architecture actually live on the curve?</h1>
+      <p class="lede" style="margin-top: 24px;">
+        Fifteen questions across five dimensions. Designed for IT and security MSPs scaling past $75M
+        ARR through both organic growth and acquisition. The output is a diagnostic — not a sales
+        pitch — and it will tell you which of the five maturity stages you are operating at today,
+        where your revenue is leaking, and whether your current architecture can support the next $75M.
+      </p>
+
+      <dl class="intro-meta">
+        <div>
+          <dt>Time</dt>
+          <dd>~5 minutes</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>15 questions, 5 dimensions</dd>
+        </div>
+        <div>
+          <dt>Output</dt>
+          <dd>Stage placement &amp; priority findings</dd>
+        </div>
+      </dl>
+
+      <p style="font-size: 0.95rem; margin-bottom: 32px;">
+        Each question has four answer paths. There are no right answers — only honest ones. Your
+        responses are not transmitted; everything runs locally in this browser. If you close the
+        window, your progress is saved.
+      </p>
+
+      <div class="nav-row" style="margin-top: 16px; border-top: none; padding-top: 0;">
+        <button class="btn btn-ghost" id="reset-btn" type="button">Clear saved progress</button>
+        <button class="btn btn-primary btn-large" id="start-btn" type="button">
+          Begin Assessment
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTIONS ===================== -->
+  <section id="section-1" class="screen">
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="progress-label">Section 1 of 5</span>
+        <span class="progress-count">Questions 1–3</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 20%;"></div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-number">— I —</div>
+      <h2>Revenue Visibility &amp; Forecasting</h2>
+      <p>How clearly you see what is happening, what will happen, and what is being absorbed
+        when new entities join the business.</p>
+    </div>
+
+    <div class="question" data-question="1">
+      <p class="question-stem"><span class="q-num">Q1.</span> When you look at your forecast 60 days out, how often does actual revenue land within 5% of the number you committed to leadership?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q1" value="1"> We rarely hit within 10% — the forecast is more aspiration than instrument.</label></li>
+        <li><label class="option"><input type="radio" name="q1" value="2"> We hit within 10% most quarters, but the variance is rarely traceable to a specific cause.</label></li>
+        <li><label class="option"><input type="radio" name="q1" value="3"> We consistently hit within 5–7% and can usually attribute misses to known variables.</label></li>
+        <li><label class="option"><input type="radio" name="q1" value="4"> We hit within 3% with a named driver behind every variance.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="2">
+      <p class="question-stem"><span class="q-num">Q2.</span> How clearly are your recurring (managed services / MRR) and non-recurring (professional services, project) revenue streams separated in your reporting — by margin, not just by category?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q2" value="1"> They blend together; margin distinctions live in finance, not in operating reviews.</label></li>
+        <li><label class="option"><input type="radio" name="q2" value="2"> Separated in reporting, but margin analysis happens quarterly at best.</label></li>
+        <li><label class="option"><input type="radio" name="q2" value="3"> Separated with monthly margin visibility, though mix decisions remain reactive.</label></li>
+        <li><label class="option"><input type="radio" name="q2" value="4"> Real-time mix-by-margin visibility actively shapes pipeline and resource allocation.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="3">
+      <p class="question-stem"><span class="q-num">Q3.</span> When you close an acquisition, how long until the acquired entity's revenue, pipeline, and client health appear in your consolidated operating reporting?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q3" value="1"> Six months or more — or it's a manual reconciliation that never fully merges.</label></li>
+        <li><label class="option"><input type="radio" name="q3" value="2"> Three to six months, with parallel systems running well past close.</label></li>
+        <li><label class="option"><input type="radio" name="q3" value="3"> 60–90 days, supported by a defined integration playbook.</label></li>
+        <li><label class="option"><input type="radio" name="q3" value="4"> Under 60 days, with a pre-rehearsed integration motion running from day one.</label></li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" data-action="back">← Back</button>
+      <div>
+        <p class="validation-msg" data-validation>Please answer all three questions to continue.</p>
+        <button class="btn btn-primary" data-action="next" data-next-section="2">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-2" class="screen">
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="progress-label">Section 2 of 5</span>
+        <span class="progress-count">Questions 4–6</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 40%;"></div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-number">— II —</div>
+      <h2>Pipeline Integrity &amp; Sales Architecture</h2>
+      <p>Whether your sales motion is engineered for a full portfolio, or whether it bends to
+        rep preference, discount expedience, and CRM theater.</p>
+    </div>
+
+    <div class="question" data-question="4">
+      <p class="question-stem"><span class="q-num">Q4.</span> How consistently does your sales team lead with the full portfolio — managed IT, SecureCore, AI-assisted security — rather than the offering each rep personally knows best?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q4" value="1"> Reps default to what they're comfortable with; cross-sell is opportunistic.</label></li>
+        <li><label class="option"><input type="radio" name="q4" value="2"> We have portfolio targets, but reps still cluster around their strengths.</label></li>
+        <li><label class="option"><input type="radio" name="q4" value="3"> Portfolio selling is structured into the motion with named plays per segment.</label></li>
+        <li><label class="option"><input type="radio" name="q4" value="4"> Every account has a portfolio penetration baseline and an active expansion path.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="5">
+      <p class="question-stem"><span class="q-num">Q5.</span> When discounts get approved, what actually happens to that data?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q5" value="1"> It's a judgment call by sales leadership; patterns aren't tracked.</label></li>
+        <li><label class="option"><input type="radio" name="q5" value="2"> We track discounts but don't analyze them against win rate, segment, or rep.</label></li>
+        <li><label class="option"><input type="radio" name="q5" value="3"> We track and review discounting patterns quarterly to refine guardrails.</label></li>
+        <li><label class="option"><input type="radio" name="q5" value="4"> Discount data feeds active pricing strategy — including which deals we walk away from.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="6">
+      <p class="question-stem"><span class="q-num">Q6.</span> If you removed Salesforce and Dynamics from your sales process tomorrow, how disruptive would that actually be?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q6" value="1"> Honestly, not much — the real pipeline lives in spreadsheets and rep heads.</label></li>
+        <li><label class="option"><input type="radio" name="q6" value="2"> Disruptive for reporting, but reps would still know their deals.</label></li>
+        <li><label class="option"><input type="radio" name="q6" value="3"> Disruptive — it's our system of record, though data hygiene varies.</label></li>
+        <li><label class="option"><input type="radio" name="q6" value="4"> Catastrophic — it's where the work happens, not just where it gets logged.</label></li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" data-action="back">← Back</button>
+      <div>
+        <p class="validation-msg" data-validation>Please answer all three questions to continue.</p>
+        <button class="btn btn-primary" data-action="next" data-next-section="3">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-3" class="screen">
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="progress-label">Section 3 of 5</span>
+        <span class="progress-count">Questions 7–9</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-number">— III —</div>
+      <h2>Client Retention &amp; NRR Health</h2>
+      <p>How early you see risk, how systematically you respond, and what happens to client
+        relationships in the fragile window after an acquisition closes.</p>
+    </div>
+
+    <div class="question" data-question="7">
+      <p class="question-stem"><span class="q-num">Q7.</span> How is Net Revenue Retention treated in your operating cadence?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q7" value="1"> We don't formally track NRR as a unified metric.</label></li>
+        <li><label class="option"><input type="radio" name="q7" value="2"> We track it, but it lives in a slide — not in operating decisions.</label></li>
+        <li><label class="option"><input type="radio" name="q7" value="3"> NRR is reviewed monthly and influences renewal and expansion strategy.</label></li>
+        <li><label class="option"><input type="radio" name="q7" value="4"> NRR by segment, cohort, and acquisition vintage actively drives investment decisions.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="8">
+      <p class="question-stem"><span class="q-num">Q8.</span> How early can you detect that a client is at risk of non-renewal or downgrade?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q8" value="1"> Usually when they tell us — 30 to 60 days before renewal.</label></li>
+        <li><label class="option"><input type="radio" name="q8" value="2"> We catch some signals (ticket volume, usage drops) but inconsistently.</label></li>
+        <li><label class="option"><input type="radio" name="q8" value="3"> A defined health-score system flags risk 90+ days out.</label></li>
+        <li><label class="option"><input type="radio" name="q8" value="4"> Risk scoring is automated, validated against outcomes, and tied to specific intervention plays.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="9">
+      <p class="question-stem"><span class="q-num">Q9.</span> When you acquire a company, what's the structured plan to protect its client relationships during the integration window?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q9" value="1"> We rely on the acquired team to maintain those relationships.</label></li>
+        <li><label class="option"><input type="radio" name="q9" value="2"> We have a general integration plan, but client retention isn't a separate workstream.</label></li>
+        <li><label class="option"><input type="radio" name="q9" value="3"> A defined retention playbook covers the first 6–12 months post-close.</label></li>
+        <li><label class="option"><input type="radio" name="q9" value="4"> Retention is a measured outcome with a named owner, target, and intervention budget.</label></li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" data-action="back">← Back</button>
+      <div>
+        <p class="validation-msg" data-validation>Please answer all three questions to continue.</p>
+        <button class="btn btn-primary" data-action="next" data-next-section="4">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-4" class="screen">
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="progress-label">Section 4 of 5</span>
+        <span class="progress-count">Questions 10–12</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-number">— IV —</div>
+      <h2>Cross-Functional Revenue Alignment</h2>
+      <p>Whether the revenue number has a single owner, whether what got sold matches what got
+        delivered, and whether leakage is visible as a connected picture.</p>
+    </div>
+
+    <div class="question" data-question="10">
+      <p class="question-stem"><span class="q-num">Q10.</span> Who owns the full revenue number — new ARR, expansion, retention, and services — as a single integrated outcome?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q10" value="1"> Different leaders own different pieces; the integrated number is a finance rollup.</label></li>
+        <li><label class="option"><input type="radio" name="q10" value="2"> We have a CRO or equivalent, but accountability still fragments in practice.</label></li>
+        <li><label class="option"><input type="radio" name="q10" value="3"> One leader is accountable with clear sub-owners and a shared operating cadence.</label></li>
+        <li><label class="option"><input type="radio" name="q10" value="4"> The revenue org operates as one system — shared metrics, shared incentives, shared decisions.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="11">
+      <p class="question-stem"><span class="q-num">Q11.</span> How often does what got sold match what gets delivered — in scope, timeline, and margin?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q11" value="1"> There's frequent friction; delivery regularly absorbs scope creep and margin erosion.</label></li>
+        <li><label class="option"><input type="radio" name="q11" value="2"> Handoffs work, but they require senior intervention more often than they should.</label></li>
+        <li><label class="option"><input type="radio" name="q11" value="3"> The handoff is structured, though post-sale surprises still happen on complex deals.</label></li>
+        <li><label class="option"><input type="radio" name="q11" value="4"> Sold-to-delivered fidelity is measured, reviewed, and tied to deal-desk approval.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="12">
+      <p class="question-stem"><span class="q-num">Q12.</span> How often does your leadership team review where revenue is leaking — failed renewals, scope creep, discount drift, delivery slippage — as one connected picture?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q12" value="1"> We don't review it as a connected picture.</label></li>
+        <li><label class="option"><input type="radio" name="q12" value="2"> We review pieces of it in functional meetings, but not cross-functionally.</label></li>
+        <li><label class="option"><input type="radio" name="q12" value="3"> Quarterly cross-functional review with specific leakage categories tracked.</label></li>
+        <li><label class="option"><input type="radio" name="q12" value="4"> Monthly review with named owners and closure rates on identified leaks.</label></li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" data-action="back">← Back</button>
+      <div>
+        <p class="validation-msg" data-validation>Please answer all three questions to continue.</p>
+        <button class="btn btn-primary" data-action="next" data-next-section="5">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-5" class="screen">
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="progress-label">Section 5 of 5</span>
+        <span class="progress-count">Questions 13–15</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-number">— V —</div>
+      <h2>AI Readiness &amp; Revenue Scalability</h2>
+      <p>Whether the architecture you have today can carry you to where you want to be —
+        and whether AI is amplifying intelligence or accelerating chaos.</p>
+    </div>
+
+    <div class="question" data-question="13">
+      <p class="question-stem"><span class="q-num">Q13.</span> Where is AI actively in production in your business today?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q13" value="1"> Mostly in delivery (security operations, ticket triage) — limited use in revenue operations.</label></li>
+        <li><label class="option"><input type="radio" name="q13" value="2"> Some AI in marketing or sales enablement, but not in core revenue decisions.</label></li>
+        <li><label class="option"><input type="radio" name="q13" value="3"> AI is augmenting forecasting, lead scoring, or renewal risk — actively used by RevOps.</label></li>
+        <li><label class="option"><input type="radio" name="q13" value="4"> AI is embedded across the revenue stack, with measurable impact on win rate, NRR, or velocity.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="14">
+      <p class="question-stem"><span class="q-num">Q14.</span> How often does your pricing and packaging structure get re-architected as your portfolio expands?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q14" value="1"> Pricing has accumulated over time; restructuring feels too risky to attempt.</label></li>
+        <li><label class="option"><input type="radio" name="q14" value="2"> We adjust pricing reactively when margins compress.</label></li>
+        <li><label class="option"><input type="radio" name="q14" value="3"> We review pricing annually with a structured framework.</label></li>
+        <li><label class="option"><input type="radio" name="q14" value="4"> Pricing and packaging are treated as a continuous product, with experiments running.</label></li>
+      </ul>
+    </div>
+
+    <div class="question" data-question="15">
+      <p class="question-stem"><span class="q-num">Q15.</span> If Logically needed to scale to $150M ARR in the next 24 months, how much of your current revenue architecture would need to be rebuilt versus extended?</p>
+      <ul class="options">
+        <li><label class="option"><input type="radio" name="q15" value="1"> Most of it — we'd be rebuilding the engine mid-flight.</label></li>
+        <li><label class="option"><input type="radio" name="q15" value="2"> Significant parts — especially forecasting, integration, and client health.</label></li>
+        <li><label class="option"><input type="radio" name="q15" value="3"> Some refinement needed, but the core systems would hold.</label></li>
+        <li><label class="option"><input type="radio" name="q15" value="4"> The architecture is designed for that scale — the question is execution velocity.</label></li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" data-action="back">← Back</button>
+      <div>
+        <p class="validation-msg" data-validation>Please answer all three questions to continue.</p>
+        <button class="btn btn-primary" data-action="results">See Your Results <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section id="results-screen" class="screen">
+    <div class="results-hero">
+      <div class="results-stage-num">Your Stage Placement</div>
+      <h1 class="results-stage-name" id="stage-name">—</h1>
+      <p class="results-summary" id="stage-summary">—</p>
+
+      <div class="maturity-curve" id="maturity-curve" aria-hidden="true">
+        <div class="curve-stage" data-stage="1"><div class="curve-bar"></div><div class="curve-label">Reactive<br>Chaos</div></div>
+        <div class="curve-stage" data-stage="2"><div class="curve-bar"></div><div class="curve-label">Dashboard<br>Theater</div></div>
+        <div class="curve-stage" data-stage="3"><div class="curve-bar"></div><div class="curve-label">Revenue<br>Op. System</div></div>
+        <div class="curve-stage" data-stage="4"><div class="curve-bar"></div><div class="curve-label">Intelligent<br>Acceleration</div></div>
+        <div class="curve-stage" data-stage="5"><div class="curve-bar"></div><div class="curve-label">Autonomous<br>Scale</div></div>
+      </div>
+    </div>
+
+    <div class="results-section">
+      <p class="eyebrow">Dimension Scores</p>
+      <h2>Where the architecture is holding — and where it isn't</h2>
+      <p class="results-section-intro">Each dimension is scored 0–12. Strength in one dimension does not
+        compensate for weakness in another; the revenue system is only as load-bearing as its weakest pillar.</p>
+      <div id="dimensions-container"></div>
+    </div>
+
+    <div class="results-section">
+      <p class="eyebrow">Priority Findings</p>
+      <h2>What your answers are telling us</h2>
+      <p class="results-section-intro">These are diagnostic observations — patterns surfaced by your
+        responses. They are not prescriptions; what to do about them depends on context only a conversation
+        can supply.</p>
+      <div id="findings-container"></div>
+    </div>
+
+    <div class="cta-block">
+      <p class="eyebrow">The Next Step</p>
+      <h2>Thirty minutes to discuss what these findings mean for your trajectory.</h2>
+      <p>The assessment shows where the architecture sits today. A conversation shows what to do about it —
+        in what sequence, on what timeline, and at what cost of inaction. No proposal, no deck.</p>
+      <ul class="cta-list">
+        <li>Which finding represents the largest revenue at risk over the next four quarters</li>
+        <li>What a Foundation First™ sequence would look like, specific to your acquisition pipeline</li>
+        <li>Where AI investment would compound — and where it would amplify the wrong signals</li>
+      </ul>
+      <a class="btn btn-primary btn-large" href="https://calendly.com/atscale-advisors/30min" id="cta-link" target="_blank" rel="noopener">
+        Schedule a Revenue Architecture Call
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="credential-strip">
+      <p class="eyebrow">Assessment Author</p>
+      <h3>Eugene Coleman</h3>
+      <div class="role">Founder &amp; Chief Growth Architect, atScale Advisors LLC</div>
+      <p>Twenty-five years across GTM strategy, revenue operations, presales value engineering, and AI
+        adoption — with $154M+ in influenced ARR at MuleSoft/Salesforce, TIBCO, and Tealium. Creator of the
+        Revenue Intelligence Maturity Curve™ and the Foundation First™ methodology. Fractional executive
+        engagements (CRO, CDO, Chief Growth Officer) for B2B technology and services companies scaling
+        through the $15M–$150M revenue band. &nbsp;<a href="https://www.atscale-advisors.com" target="_blank" rel="noopener">atscale-advisors.com →</a></p>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn btn-secondary" id="print-btn" type="button">Print / Save as PDF</button>
+      <button class="btn btn-ghost" id="restart-btn" type="button">Take it again</button>
+    </div>
+  </section>
+
+  <footer>
+    Revenue Intelligence Maturity Curve™ &middot; Foundation First™ &middot; Revenue-First™ &nbsp;|&nbsp;
+    © atScale Advisors LLC. All rights reserved. &nbsp;|&nbsp;
+    <a href="https://www.atscale-advisors.com" target="_blank" rel="noopener">atscale-advisors.com</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'logically-revenue-assessment-v1';
+  const TOTAL_QUESTIONS = 15;
+
+  const DIMENSIONS = [
+    { id: 1, name: 'Revenue Visibility & Forecasting', questions: [1, 2, 3] },
+    { id: 2, name: 'Pipeline Integrity & Sales Architecture', questions: [4, 5, 6] },
+    { id: 3, name: 'Client Retention & NRR Health', questions: [7, 8, 9] },
+    { id: 4, name: 'Cross-Functional Revenue Alignment', questions: [10, 11, 12] },
+    { id: 5, name: 'AI Readiness & Revenue Scalability', questions: [13, 14, 15] }
+  ];
+
+  const STAGES = [
+    {
+      id: 1,
+      name: 'Reactive Chaos',
+      min: 0, max: 20,
+      summary: 'The revenue engine is held together by heroics. Forecasting is aspiration, retention is luck, and AI adoption at this stage typically accelerates the wrong signals. The work ahead is foundational — not a tools problem.'
+    },
+    {
+      id: 2,
+      name: 'Dashboard Theater',
+      min: 21, max: 32,
+      summary: 'The instrumentation exists. The decisions don\'t. Dashboards display revenue but don\'t shape it; metrics inform conversations but don\'t close loops. This is the most common stalling point between $30M and $75M — and the most expensive one when growth is acquisition-led.'
+    },
+    {
+      id: 3,
+      name: 'Revenue Operating System',
+      min: 33, max: 44,
+      summary: 'The architecture is taking hold. NRR is tracked, accountability is consolidating, and the forecast carries weight. The next move is to systematize what is already working — turning operating discipline into a defensible compounding asset before adding AI on top.'
+    },
+    {
+      id: 4,
+      name: 'Intelligent Acceleration',
+      min: 45, max: 52,
+      summary: 'You are operating ahead of most peers in the managed services space. The architecture is load-bearing; AI is augmenting decisions, not making them blindly. The risk at this stage is complacency — the next $75M is engineered differently than the last.'
+    },
+    {
+      id: 5,
+      name: 'Autonomous Scale',
+      min: 53, max: 60,
+      summary: 'A revenue system that scales without proportional headcount growth. The strategic conversation is no longer about fixing leakage but about deploying the architecture into adjacent markets and through additional acquisitions without dilution.'
+    }
+  ];
+
+  const dimensionBand = (score) => {
+    if (score <= 5) return { label: 'Foundational gap', cls: 'score-band-weak' };
+    if (score <= 8) return { label: 'Operating with friction', cls: 'score-band-mid' };
+    return { label: 'Load-bearing', cls: 'score-band-strong' };
+  };
+
+  // ===== Finding generators =====
+  // Each returns either a finding object or null.
+  const FINDING_RULES = [
+    // Dim 1 weak — central to Logically given M&A
+    (a, scores) => {
+      if (scores.dim1 <= 6) {
+        return {
+          tag: 'Dimension I',
+          title: 'M&A revenue integration is a blind spot.',
+          body: 'When acquired entity revenue, pipeline, and client health take 90+ days to surface in consolidated reporting, every acquisition introduces a quarter of fog. For a company growing through deals like Halski, Cerdant, and Carolinas IT, that fog is where margin and retention erode quietly. The first integration playbook investment usually returns more than the next deal does.'
+        };
+      }
+      return null;
+    },
+    // Q1 weak + Q11 weak — forecast/delivery decoupled
+    (a) => {
+      if (a.q1 <= 2 && a.q11 <= 2) {
+        return {
+          tag: 'Forecast Integrity',
+          title: 'The forecast and delivery reality have decoupled.',
+          body: 'A forecast that misses by more than 5%, combined with a sales-to-delivery handoff that frequently surprises delivery, is the same problem expressed twice. The forecast doesn\'t know what delivery is feeling, which means leadership is making capacity and hiring decisions against numbers that don\'t reflect what is actually being absorbed downstream.'
+        };
+      }
+      return null;
+    },
+    // Q2 + Q5 weak — margin intelligence missing
+    (a) => {
+      if (a.q2 <= 2 && a.q5 <= 2) {
+        return {
+          tag: 'Margin Intelligence',
+          title: 'Margin intelligence is missing from the operating layer.',
+          body: 'Mixing recurring and project revenue in operating reviews, combined with untracked discount patterns, means portfolio decisions get made on gut feel rather than economics. At your scale, even a 200-basis-point margin signal — if seen monthly rather than quarterly — changes which deals you pursue and which you let go.'
+        };
+      }
+      return null;
+    },
+    // Q4 weak — portfolio selling gap
+    (a) => {
+      if (a.q4 <= 2) {
+        return {
+          tag: 'Portfolio Penetration',
+          title: 'Portfolio selling is gated by rep comfort.',
+          body: 'When reps default to what they know best, your highest-margin offerings (SecureCore, AI-assisted security) penetrate only the accounts whose reps happen to be fluent in them. The fix is structural — named plays, account-level baselines, and quota mechanics that reward portfolio breadth — not enablement decks.'
+        };
+      }
+      return null;
+    },
+    // Q6 weak — CRM as theater
+    (a) => {
+      if (a.q6 <= 2) {
+        return {
+          tag: 'System of Record',
+          title: 'The CRM is a reporting obligation, not a revenue tool.',
+          body: 'If pulling Salesforce or Dynamics out of the process wouldn\'t cripple the team, the real pipeline lives somewhere else — spreadsheets, reps\' heads, side channels. That makes every downstream decision (forecasting, capacity, comp) a derivative of incomplete data. Layering AI on a CRM your team distrusts is a fast way to lose trust in the AI, too.'
+        };
+      }
+      return null;
+    },
+    // Q7 weak — NRR underused
+    (a) => {
+      if (a.q7 <= 2) {
+        return {
+          tag: 'Retention Signal',
+          title: 'NRR is underutilized as a strategic signal.',
+          body: 'NRR by segment, cohort, and acquisition vintage is the single most predictive metric for what your business will look like in 24 months. When it lives in a slide rather than in operating decisions, you are flying with one of your best instruments turned off — particularly relevant given the cohort distinctions between Logically\'s acquired client bases.'
+        };
+      }
+      return null;
+    },
+    // Q8 + Q9 weak — churn reactive
+    (a) => {
+      if (a.q8 <= 2 && a.q9 <= 2) {
+        return {
+          tag: 'Retention Architecture',
+          title: 'Churn risk is reactive across both organic and acquired books.',
+          body: 'Detecting risk at 30 to 60 days out, combined with no structured acquisition retention playbook, means the most vulnerable revenue you own — newly inherited clients in the post-close window — has the thinnest safety net. That is typically a 5–15% revenue exposure in the first 18 months post-acquisition.'
+        };
+      }
+      return null;
+    },
+    // Q9 weak alone
+    (a, _, picked) => {
+      if (a.q9 <= 2 && !picked.has('retention-arch')) {
+        return {
+          tag: 'Acquisition Retention',
+          title: 'Acquired clients are your highest unmanaged churn risk.',
+          body: 'When client relationships in the integration window depend on the acquired team holding them together, every executive departure becomes a revenue event. A structured retention workstream — separate from the IT and systems integration — is what separates accretive acquisitions from dilutive ones at this scale.'
+        };
+      }
+      return null;
+    },
+    // Q10 weak — distributed accountability
+    (a) => {
+      if (a.q10 <= 2) {
+        return {
+          tag: 'Revenue Accountability',
+          title: 'Distributed revenue accountability is a scale inhibitor.',
+          body: 'When new ARR, expansion, retention, and services are owned by different leaders, the integrated number becomes a finance rollup rather than a decision. At under $100M this is manageable through proximity; past it, it produces the gravity that pulls a company back into Dashboard Theater no matter how good the dashboards are.'
+        };
+      }
+      return null;
+    },
+    // Q12 weak — leakage invisible
+    (a) => {
+      if (a.q12 <= 2) {
+        return {
+          tag: 'Revenue Leakage',
+          title: 'Revenue leakage is invisible as a connected picture.',
+          body: 'Reviewing failed renewals, scope creep, discount drift, and delivery slippage in separate functional meetings means no one is looking at the connected number. In our experience, that connected number — what we call leakage in aggregate — is typically 8–18% of recognized revenue at this stage.'
+        };
+      }
+      return null;
+    },
+    // Q13 weak — AI in delivery not revenue
+    (a) => {
+      if (a.q13 <= 2) {
+        return {
+          tag: 'AI Application',
+          title: 'AI is in delivery, but not yet in revenue operations.',
+          body: 'Logically\'s cyber-first operating model has AI deeply applied in SOC, EDR, and triage — that is differentiated and right. The asymmetry is that the same investment has not yet reached forecasting, lead scoring, or renewal risk, where it would compound rather than just optimize. AI in delivery saves cost. AI in revenue operations changes growth slope.'
+        };
+      }
+      return null;
+    },
+    // Q14 + Q4 weak — pricing drift
+    (a) => {
+      if (a.q14 <= 2 && a.q4 <= 2) {
+        return {
+          tag: 'Pricing Architecture',
+          title: 'Pricing and portfolio have drifted apart.',
+          body: 'A portfolio that has grown faster than its pricing architecture means reps make pricing decisions in the deal room that should have been made by the business months earlier. Every acquisition compounds the drift, and the bills come due at renewal — not at sale.'
+        };
+      }
+      return null;
+    },
+    // Q15 weak — scale architecture
+    (a) => {
+      if (a.q15 <= 2) {
+        return {
+          tag: 'Scale Architecture',
+          title: 'The current architecture may not carry you to $150M.',
+          body: 'Rebuilding the engine mid-flight is the most expensive and highest-risk way to scale. The pattern we see consistently: companies that arrive at $75M through a strong sales motion plateau between $90M and $120M because the operating architecture wasn\'t engineered for that altitude. The retrofit costs more than the build-ahead would have.'
+        };
+      }
+      return null;
+    },
+    // The central thesis: AI readiness without operational readiness
+    (a, scores) => {
+      const dim5Strong = scores.dim5 >= 9;
+      const foundationsWeak = scores.dim1 <= 7 || scores.dim2 <= 7;
+      if (dim5Strong && foundationsWeak) {
+        return {
+          tag: 'Foundation First™',
+          title: 'AI ambition is ahead of operational readiness.',
+          body: 'High AI readiness on top of forecasting or pipeline weakness is the configuration that produces the most expensive failures in this market. You cannot automate what you have not architected. The Foundation First™ sequence — Operations, then Intelligence, then Automation — is not philosophical; it is empirical, drawn from every engagement where the order got reversed.'
+        };
+      }
+      return null;
+    },
+    // Strong stage with few findings — close on the positive but actionable
+    (_, scores, picked, stageId) => {
+      if (stageId >= 3 && picked.size <= 1) {
+        return {
+          tag: 'Architectural Strength',
+          title: 'The architecture is largely there — now systematize it.',
+          body: 'Your responses indicate operational maturity that meaningfully outperforms peers in the managed IT and security space. The next-stage work is not about plugging gaps; it is about converting current discipline into a defensible compounding asset — through codified plays, AI-augmented decision layers, and acquisition integration as a repeatable motion rather than a project.'
+        };
+      }
+      return null;
+    }
+  ];
+
+  // ===== State =====
+  let currentScreen = 'intro-screen';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function getAnswers() {
+    const answers = {};
+    for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+      const checked = document.querySelector('input[name="q' + i + '"]:checked');
+      answers['q' + i] = checked ? parseInt(checked.value, 10) : null;
+    }
+    return answers;
+  }
+
+  function saveState() {
+    try {
+      const state = { answers: getAnswers(), screen: currentScreen };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* localStorage unavailable */ }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+
+  function clearState() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function restoreAnswers(answers) {
+    if (!answers) return;
+    Object.keys(answers).forEach(function (key) {
+      const val = answers[key];
+      if (val == null) return;
+      const input = document.querySelector('input[name="' + key + '"][value="' + val + '"]');
+      if (input) input.checked = true;
+    });
+  }
+
+  function showScreen(id) {
+    $$('.screen').forEach(function (el) { el.classList.remove('active'); });
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      currentScreen = id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+  }
+
+  function sectionAnswered(sectionId) {
+    const section = document.getElementById('section-' + sectionId);
+    const questions = $$('.question', section);
+    return questions.every(function (q) {
+      const name = 'q' + q.dataset.question;
+      return !!document.querySelector('input[name="' + name + '"]:checked');
+    });
+  }
+
+  function showValidation(sectionId, visible) {
+    const section = document.getElementById('section-' + sectionId);
+    const msg = $('[data-validation]', section);
+    if (msg) msg.classList.toggle('visible', visible);
+  }
+
+  function computeScores(answers) {
+    const scores = {};
+    DIMENSIONS.forEach(function (d) {
+      let sum = 0;
+      d.questions.forEach(function (q) { sum += (answers['q' + q] || 0); });
+      scores['dim' + d.id] = sum;
+    });
+    scores.total = scores.dim1 + scores.dim2 + scores.dim3 + scores.dim4 + scores.dim5;
+    return scores;
+  }
+
+  function getStage(total) {
+    for (let i = 0; i < STAGES.length; i++) {
+      if (total >= STAGES[i].min && total <= STAGES[i].max) return STAGES[i];
+    }
+    return STAGES[0];
+  }
+
+  function renderResults() {
+    const answers = getAnswers();
+    const scores = computeScores(answers);
+    const stage = getStage(scores.total);
+
+    // Stage hero
+    $('#stage-name').textContent = 'Stage ' + stage.id + ' — ' + stage.name;
+    $('#stage-summary').textContent = stage.summary;
+
+    // Maturity curve
+    $$('.curve-stage').forEach(function (el) {
+      const s = parseInt(el.dataset.stage, 10);
+      el.classList.toggle('reached', s <= stage.id);
+      el.classList.toggle('current', s === stage.id);
+    });
+
+    // Dimensions
+    const dc = $('#dimensions-container');
+    dc.innerHTML = '';
+    DIMENSIONS.forEach(function (d) {
+      const score = scores['dim' + d.id];
+      const band = dimensionBand(score);
+      const pct = Math.round((score / 12) * 100);
+      const row = document.createElement('div');
+      row.className = 'dimension-row';
+      row.innerHTML =
+        '<div class="dimension-name">' + d.name + '</div>' +
+        '<div class="dimension-score">' + score + '<em>/12 &middot; ' + band.label + '</em></div>' +
+        '<div class="dimension-bar"><div class="dimension-bar-fill ' + band.cls + '" style="width: 0%"></div></div>';
+      dc.appendChild(row);
+      // animate
+      requestAnimationFrame(function () {
+        const fill = row.querySelector('.dimension-bar-fill');
+        if (fill) fill.style.width = pct + '%';
+      });
+    });
+
+    // Findings
+    const fc = $('#findings-container');
+    fc.innerHTML = '';
+    const picked = new Set();
+    const findings = [];
+
+    FINDING_RULES.forEach(function (rule) {
+      const result = rule(answers, scores, picked, stage.id);
+      if (result) {
+        findings.push(result);
+        picked.add(result.title);
+        if (result.title.indexOf('Churn risk is reactive') !== -1) picked.add('retention-arch');
+      }
+    });
+
+    // Cap findings to 5 most relevant if too many
+    const displayed = findings.slice(0, 6);
+
+    if (displayed.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'finding';
+      empty.innerHTML =
+        '<span class="finding-tag">Architectural Strength</span>' +
+        '<h4>Your responses indicate a well-architected revenue system.</h4>' +
+        '<p>The most valuable use of a conversation at this stage is comparative — how your architecture stacks against peers operating at $100M–$200M, and where the highest-leverage refinements live before the next stage of growth.</p>';
+      fc.appendChild(empty);
+    } else {
+      displayed.forEach(function (f) {
+        const el = document.createElement('div');
+        el.className = 'finding';
+        el.innerHTML =
+          '<span class="finding-tag">' + f.tag + '</span>' +
+          '<h4>' + f.title + '</h4>' +
+          '<p>' + f.body + '</p>';
+        fc.appendChild(el);
+      });
+    }
+  }
+
+  // ===== Wire up =====
+  document.addEventListener('DOMContentLoaded', function () {
+    // Restore state
+    const saved = loadState();
+    if (saved && saved.answers) {
+      restoreAnswers(saved.answers);
+    }
+
+    // Start button
+    $('#start-btn').addEventListener('click', function () {
+      showScreen('section-1');
+    });
+
+    // Reset button on intro
+    $('#reset-btn').addEventListener('click', function () {
+      clearState();
+      $$('input[type="radio"]').forEach(function (input) { input.checked = false; });
+    });
+
+    // Save on every selection
+    document.addEventListener('change', function (e) {
+      if (e.target.matches('input[type="radio"]')) {
+        saveState();
+        // Hide validation message if relevant
+        const section = e.target.closest('.screen');
+        if (section && section.id.startsWith('section-')) {
+          const id = section.id.replace('section-', '');
+          if (sectionAnswered(id)) showValidation(id, false);
+        }
+      }
+    });
+
+    // Navigation buttons
+    $$('[data-action="next"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const section = btn.closest('.screen');
+        const id = section.id.replace('section-', '');
+        if (!sectionAnswered(id)) {
+          showValidation(id, true);
+          return;
+        }
+        const next = btn.dataset.nextSection;
+        showScreen('section-' + next);
+      });
+    });
+
+    $$('[data-action="back"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const section = btn.closest('.screen');
+        const id = parseInt(section.id.replace('section-', ''), 10);
+        if (id === 1) {
+          showScreen('intro-screen');
+        } else {
+          showScreen('section-' + (id - 1));
+        }
+      });
+    });
+
+    $('[data-action="results"]').addEventListener('click', function () {
+      const id = 5;
+      if (!sectionAnswered(id)) {
+        showValidation(id, true);
+        return;
+      }
+      renderResults();
+      showScreen('results-screen');
+    });
+
+    // Print
+    $('#print-btn').addEventListener('click', function () { window.print(); });
+
+    // Restart
+    $('#restart-btn').addEventListener('click', function () {
+      if (!confirm('Clear your answers and start over?')) return;
+      clearState();
+      $$('input[type="radio"]').forEach(function (input) { input.checked = false; });
+      showScreen('intro-screen');
+    });
+  });
+})();
+</script>
+</body>
+</html>
